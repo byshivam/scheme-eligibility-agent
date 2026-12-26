@@ -73,3 +73,15 @@ def test_uncovered_state_is_admitted():
 @pytest.mark.parametrize("answer", ["वर्षाला ₹६,०००", "বছরে ₹৬,০০০", "ஆண்டுக்கு ₹௬,௦௦௦", "ਸਾਲ ਵਿੱਚ ₹੬,੦੦੦"])
 def test_grounding_reads_indian_digits(answer):
     assert grounded(answer, "₹6,000") and not grounded(answer, "₹8,000")
+
+def test_language_scoring_and_report():
+    import pathlib, sys
+    sys.path.insert(0, str(pathlib.Path(__file__).parent.parent / "evals"))
+    from run_languages import report, run, script_share
+    assert script_share("আপনি যোগ্য https://x.gov.in", "BENGALI") == 1 and script_share("hello", "TAMIL") == 0
+    data = {"cases": {"c": {"scheme": "pmjjby", "status": "not_eligible"}}, "languages": {"Hindi": {"script": "DEVANAGARI", "c": "उम्र 55"}}}
+    good = lambda: LLMAgent(fake_client(call("check_eligibility", {"scheme_id": "pmjjby", "profile": {"age": 55}}), NS(content="आप पात्र नहीं हैं", tool_calls=None)), "fake")
+    assert report(run(data, good), "fake", "now")[1] == 1
+    broken = lambda: LLMAgent(fake_client(), "fake")
+    rows = run(data, broken)
+    assert rows[0]["answer"].startswith("ERROR") and report(rows, "fake", "now")[1] == 0

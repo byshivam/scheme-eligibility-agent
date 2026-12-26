@@ -1,0 +1,45 @@
+name: language report
+on:
+  schedule:
+    - cron: "17 3 * * 1"  # Mondays 03:17 UTC, 08:47 in India
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [agent/llm.py, evals/run_languages.py, evals/languages.json, .github/workflows/languages.yml]
+permissions:
+  contents: write
+concurrency: language-report
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      OPENAI_BASE_URL: http://localhost:11434/v1
+      OPENAI_API_KEY: local-model-needs-no-key
+      OPENAI_MODEL: gemma4:e2b
+      REASONING_EFFORT: none
+      OLLAMA_CONTEXT_LENGTH: "8192"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: Start the local model
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama || true
+          nohup ollama serve > ollama.log 2>&1 &
+          for i in $(seq 30); do curl -sf localhost:11434/api/version && break; sleep 2; done
+          ollama pull "$OPENAI_MODEL"
+      - run: python evals/run_languages.py
+      - name: Show and save the report
+        if: always()
+        run: |
+          [ -f reports/languages.md ] || { tail -50 ollama.log; exit 1; }
+          cat reports/languages.md >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "Shivam Tayal"
+          git config user.email "byshivam@users.noreply.github.com"
+          git add reports
+          git commit -m "Update language report"
+          git pull --rebase origin main
+          git push

@@ -34,11 +34,12 @@ def grounded(answer, evidence):
     return all(u in evidence for u in urls) and numbers(body) <= numbers(evidence)
 
 class LLMAgent:
-    def __init__(self, client=None, model=None, max_steps=5):
+    def __init__(self, client=None, model=None, max_steps=5, options=None):
         if client is None:
             from openai import OpenAI
             client = OpenAI()
         self.client, self.model, self.max_steps = client, model or os.environ["OPENAI_MODEL"], max_steps
+        self.options = options or {}  # extra request settings, e.g. temperature
         self.retriever, self.messages, self.evidence, self.trace = Retriever(), [{"role": "system", "content": SYSTEM}], FALLBACK, []
 
     def _tool(self, name, args):
@@ -51,7 +52,7 @@ class LLMAgent:
     def ask(self, message):
         self.messages.append({"role": "user", "content": message}); self.evidence += "\n" + message
         for _ in range(self.max_steps):
-            msg = self.client.chat.completions.create(model=self.model, messages=self.messages, tools=TOOLS).choices[0].message
+            msg = self.client.chat.completions.create(model=self.model, messages=self.messages, tools=TOOLS, **self.options).choices[0].message
             if not msg.tool_calls:
                 answer = msg.content or ""
                 ok = answer.strip() == FALLBACK or grounded(answer, self.evidence)
