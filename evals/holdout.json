@@ -1,0 +1,13 @@
+{"retrieval":[["kisano ko saal ke 6000 kaise milte hain","pm-kisan"],["accident ho jaye to bima","pmsby"],["ladki ke naam account kholna hai","ssy"],["budhape mein pension ke liye paisa jodna","apy"],["बुजुर्ग पेंशन","ignoaps"],["dadi ka operation free mein hoga kya","pmjay-70"],["rasoi gas free connection","pmuy"],["husband died pension","ignwps"],["handicap pension","igndps"],["मौत पर बीमा","pmjjby"]],
+"fallback":["ration card kaise banaye","free laptop yojana","home loan subsidy","petrol ka rate","income tax return kaise bhare","mera bank account band ho gaya","crop insurance claim kaise karein","driving licence renew"],
+"conversations":[
+[["mujhe atal pension leni hai, main 28 saal ka hoon, bank account hai, income tax nahi bharta"],"apy","eligible"],
+[["kya main suraksha bima le sakta hoon, umar 34 saal, mere paas bank account nahi hai"],"pmsby","not_eligible"],
+[["dadi 81 saal ki hain, bpl hai, vridha pension milegi"],"ignoaps","eligible"],
+[["ujjwala connection milega? main 30 saal ki mahila hoon, garib parivar, gas connection nahi hai"],"pmuy","eligible"],
+[["pm kisan ke liye eligible hoon kya, kheti ki zameen hai","haan","haan"],"pm-kisan","not_eligible"],
+[["beti 4 saal ki hai sukanya khulega kya"],"ssy","eligible"],
+[["vidhwa pension milegi kya","ji haan","50 saal","nahi"],"ignwps","not_eligible"],
+[["am I eligible for atal pension, age 22","yes","no"],"apy","eligible"],
+[["jeevan jyoti bima milega kya","mujhe 18 saal hue hain","haan ji"],"pmjjby","eligible"],
+[["मेरी उम्र 75 साल है, आयुष्मान कार्ड मिलेगा?"],"pmjay-70","eligible"]]}

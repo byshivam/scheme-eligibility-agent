@@ -1,0 +1,294 @@
+[
+ {
+  "id": "pm-kisan",
+  "name": "PM-KISAN",
+  "hindi": "पीएम किसान",
+  "keywords": "pm kisan samman nidhi kisaan farmer kheti zameen jameen land 6000 किसान खेती जमीन ज़मीन",
+  "benefit": "₹6,000 per year per farmer family, in three instalments of ₹2,000",
+  "benefit_hi": "Kisan parivar ko saal mein ₹6,000, ₹2,000 ki teen kiston mein",
+  "rules": [
+   {
+    "field": "owns_farm_land",
+    "op": "is",
+    "value": true,
+    "why": "Family ke naam kheti ki zameen honi chahiye"
+   },
+   {
+    "field": "land_before_feb_2019",
+    "op": "is",
+    "value": true,
+    "why": "Zameen 1 February 2019 tak naam par honi chahiye"
+   },
+   {
+    "field": "family_pays_income_tax",
+    "op": "is",
+    "value": false,
+    "why": "Parivar mein koi income tax nahi bharta ho"
+   },
+   {
+    "field": "family_govt_job",
+    "op": "is",
+    "value": false,
+    "why": "Parivar mein sarkari naukri wale aam taur par bahar hain"
+   }
+  ],
+  "note": "Kuch aur exclusions bhi hain (jaise NRI, constitutional post, kuch pensioners). Group D/MTS jaise apvaad official page par dekhein.",
+  "source": "https://www.pmkisan.gov.in/",
+  "checked_on": "2026-12-26"
+ },
+ {
+  "id": "pmjjby",
+  "name": "PM Jeevan Jyoti Bima Yojana (PMJJBY)",
+  "hindi": "प्रधानमंत्री जीवन ज्योति बीमा योजना",
+  "keywords": "pmjjby jeevan jyoti bima life insurance jeevan beema maut death 436 जीवन ज्योति बीमा मौत मृत्यु",
+  "benefit": "₹2 lakh life cover for death due to any cause, for ₹436 per year",
+  "benefit_hi": "₹436 saalana premium par ₹2 lakh ka life cover",
+  "rules": [
+   {
+    "field": "age",
+    "op": "between",
+    "value": [
+     18,
+     50
+    ],
+    "why": "Umar 18 se 50 saal"
+   },
+   {
+    "field": "bank_account",
+    "op": "is",
+    "value": true,
+    "why": "Bank ya post office account zaroori hai"
+   }
+  ],
+  "note": "Premium account se auto-debit hota hai.",
+  "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2112321",
+  "checked_on": "2026-12-26"
+ },
+ {
+  "id": "pmsby",
+  "name": "PM Suraksha Bima Yojana (PMSBY)",
+  "hindi": "प्रधानमंत्री सुरक्षा बीमा योजना",
+  "keywords": "pmsby suraksha bima accident insurance durghatna beema 20 सुरक्षा बीमा दुर्घटना",
+  "benefit": "₹2 lakh accident cover for death or total permanent disability, ₹1 lakh for partial permanent disability, for ₹20 per year",
+  "benefit_hi": "₹20 saalana premium par durghatna mein maut ya poori viklangta par ₹2 lakh, aanshik sthayi viklangta par ₹1 lakh",
+  "rules": [
+   {
+    "field": "age",
+    "op": "between",
+    "value": [
+     18,
+     70
+    ],
+    "why": "Umar 18 se 70 saal"
+   },
+   {
+    "field": "bank_account",
+    "op": "is",
+    "value": true,
+    "why": "Bank ya post office account zaroori hai"
+   }
+  ],
+  "note": "Premium account se auto-debit hota hai.",
+  "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2112321",
+  "checked_on": "2026-12-26"
+ },
+ {
+  "id": "apy",
+  "name": "Atal Pension Yojana (APY)",
+  "hindi": "अटल पेंशन योजना",
+  "keywords": "apy atal pension retirement budhape अटल पेंशन",
+  "benefit": "Guaranteed pension of ₹1,000 to ₹5,000 per month from age 60, depending on contributions",
+  "benefit_hi": "60 saal ke baad har mahine ₹1,000 se ₹5,000 tak pension, aapke contribution ke hisaab se",
+  "rules": [
+   {
+    "field": "age",
+    "op": "between",
+    "value": [
+     18,
+     39
+    ],
+    "why": "Umar 18 se 40 saal se kam"
+   },
+   {
+    "field": "bank_account",
+    "op": "is",
+    "value": true,
+    "why": "Bank ya post office savings account zaroori hai"
+   },
+   {
+    "field": "pays_income_tax",
+    "op": "is",
+    "value": false,
+    "why": "Income tax bharne wale join nahi kar sakte"
+   }
+  ],
+  "note": "",
+  "source": "https://www.pib.gov.in/PressNoteDetails.aspx?NoteId=154432&ModuleId=3",
+  "checked_on": "2026-12-26"
+ },
+ {
+  "id": "ssy",
+  "name": "Sukanya Samriddhi Yojana",
+  "hindi": "सुकन्या समृद्धि योजना",
+  "keywords": "sukanya samriddhi ssy beti daughter girl child ladki bachi savings bachat सुकन्या समृद्धि बेटी",
+  "benefit": "Savings account for a girl child: deposit ₹250 to ₹1.5 lakh per year",
+  "benefit_hi": "Beti ke naam bachat account, saal mein ₹250 se ₹1.5 lakh tak jama",
+  "rules": [
+   {
+    "field": "daughter_age",
+    "op": "between",
+    "value": [
+     0,
+     9
+    ],
+    "why": "Beti ki umar 10 saal se kam"
+   }
+  ],
+  "note": "Aam taur par ek parivar mein do betiyon tak. Judwa/triplets ke liye chhoot hai.",
+  "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2094807",
+  "checked_on": "2026-12-26"
+ },
+ {
+  "id": "pmjay-70",
+  "name": "Ayushman Vay Vandana (AB PM-JAY 70+)",
+  "hindi": "आयुष्मान वय वंदना",
+  "keywords": "ayushman bharat pmjay jay vay vandana card ilaj ilaaj hospital health swasthya treatment operation surgery आयुष्मान इलाज अस्पताल",
+  "benefit": "Free hospital treatment up to ₹5 lakh per year on a family basis for people aged 70 or above, whatever their income",
+  "benefit_hi": "70+ umar walon ko saal mein ₹5 lakh tak muft ilaaj (family basis), aamdani kuch bhi ho",
+  "rules": [
+   {
+    "field": "age",
+    "op": "min",
+    "value": 70,
+    "why": "Umar (Aadhaar ke hisaab se) 70 saal ya zyada"
+   }
+  ],
+  "note": "70 se kam umar wale parivar ki aarthik sthiti ke aadhar par AB PM-JAY mein aa sakte hain. Ye agent sirf 70+ wala check karta hai.",
+  "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2203007",
+  "checked_on": "2026-12-26"
+ },
+ {
+  "id": "ignoaps",
+  "name": "Indira Gandhi Old Age Pension (IGNOAPS)",
+  "hindi": "इंदिरा गांधी वृद्धावस्था पेंशन",
+  "keywords": "ignoaps old age pension vridha vriddha vridhavastha budhapa bujurg senior nsap वृद्धावस्था बुजुर्ग",
+  "benefit": "Central pension of ₹200 per month at 60-79 and ₹500 per month at 80 or above",
+  "benefit_hi": "Kendra se 60-79 umar par ₹200 mahina, 80+ par ₹500 mahina",
+  "rules": [
+   {
+    "field": "age",
+    "op": "min",
+    "value": 60,
+    "why": "Umar 60 saal ya zyada"
+   },
+   {
+    "field": "bpl",
+    "op": "is",
+    "value": true,
+    "why": "Parivar BPL hona chahiye"
+   }
+  ],
+  "note": "Kai rajya apni taraf se aur paisa jodte hain.",
+  "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2088996",
+  "checked_on": "2026-12-26"
+ },
+ {
+  "id": "ignwps",
+  "name": "Indira Gandhi Widow Pension (IGNWPS)",
+  "hindi": "इंदिरा गांधी विधवा पेंशन",
+  "keywords": "ignwps widow vidhwa vidhva pension husband pati nsap विधवा",
+  "benefit": "Central pension of ₹300 per month at 40-79 and ₹500 per month at 80 or above",
+  "benefit_hi": "Kendra se 40-79 umar par ₹300 mahina, 80+ par ₹500 mahina",
+  "rules": [
+   {
+    "field": "widow",
+    "op": "is",
+    "value": true,
+    "why": "Aavedak vidhwa mahila ho"
+   },
+   {
+    "field": "age",
+    "op": "min",
+    "value": 40,
+    "why": "Umar 40 saal ya zyada"
+   },
+   {
+    "field": "bpl",
+    "op": "is",
+    "value": true,
+    "why": "Parivar BPL hona chahiye"
+   }
+  ],
+  "note": "Kai rajya apni taraf se aur paisa jodte hain.",
+  "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2088996",
+  "checked_on": "2026-12-26"
+ },
+ {
+  "id": "igndps",
+  "name": "Indira Gandhi Disability Pension (IGNDPS)",
+  "hindi": "इंदिरा गांधी दिव्यांग पेंशन",
+  "keywords": "igndps disability disabled viklang divyang handicap pension nsap विकलांग दिव्यांग",
+  "benefit": "Central pension of ₹300 per month at 18-79 and ₹500 per month at 80 or above, with 80% disability",
+  "benefit_hi": "80% viklangta par kendra se 18-79 umar mein ₹300 mahina, 80+ par ₹500 mahina",
+  "rules": [
+   {
+    "field": "disability_percent",
+    "op": "min",
+    "value": 80,
+    "why": "Viklangta 80% ya zyada"
+   },
+   {
+    "field": "age",
+    "op": "min",
+    "value": 18,
+    "why": "Umar 18 saal ya zyada"
+   },
+   {
+    "field": "bpl",
+    "op": "is",
+    "value": true,
+    "why": "Parivar BPL hona chahiye"
+   }
+  ],
+  "note": "Kai rajya apni taraf se aur paisa jodte hain.",
+  "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2088996",
+  "checked_on": "2026-12-26"
+ },
+ {
+  "id": "pmuy",
+  "name": "PM Ujjwala Yojana (PMUY)",
+  "hindi": "प्रधानमंत्री उज्ज्वला योजना",
+  "keywords": "pmuy ujjwala ujjwla lpg gas cylinder connection chulha उज्ज्वला गैस सिलेंडर",
+  "benefit": "Deposit-free LPG connection, with the first refill and a stove free",
+  "benefit_hi": "Bina deposit LPG connection, pehla refill aur chulha muft",
+  "rules": [
+   {
+    "field": "woman",
+    "op": "is",
+    "value": true,
+    "why": "Aavedak mahila ho"
+   },
+   {
+    "field": "age",
+    "op": "min",
+    "value": 18,
+    "why": "Umar 18 saal ya zyada"
+   },
+   {
+    "field": "poor_household",
+    "op": "is",
+    "value": true,
+    "why": "Garib parivar (deprivation declaration dena hota hai)"
+   },
+   {
+    "field": "has_lpg",
+    "op": "is",
+    "value": false,
+    "why": "Ghar mein pehle se LPG connection na ho"
+   }
+  ],
+  "note": "",
+  "source": "https://www.pmuy.gov.in/",
+  "checked_on": "2026-12-26"
+ }
+]
