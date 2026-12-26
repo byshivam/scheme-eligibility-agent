@@ -85,3 +85,8 @@ def test_language_scoring_and_report():
     broken = lambda: LLMAgent(fake_client(), "fake")
     rows = run(data, broken)
     assert rows[0]["answer"].startswith("ERROR") and report(rows, "fake", "now")[1] == 0
+
+def test_tool_syntax_never_reaches_the_user():
+    leak = NS(content='search_schemes{query:<|"|>Atal<|"|>}<tool_call|>', tool_calls=None)
+    assert LLMAgent(fake_client(*[leak] * 5), "fake").ask("Atal pension?")["answer"] == FALLBACK
+    assert LLMAgent(fake_client(leak, NS(content="Aapki umar kitni hai?", tool_calls=None)), "fake").ask("Atal pension?")["answer"] == "Aapki umar kitni hai?"

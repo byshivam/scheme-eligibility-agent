@@ -16,8 +16,7 @@ jobs:
     env:
       OPENAI_BASE_URL: http://localhost:11434/v1
       OPENAI_API_KEY: local-model-needs-no-key
-      OPENAI_MODEL: gemma4:e2b
-      REASONING_EFFORT: none
+      OPENAI_MODEL: gemma4:e4b
       OLLAMA_CONTEXT_LENGTH: "8192"
     steps:
       - uses: actions/checkout@v4

@@ -52,7 +52,7 @@ Source: https://ladakibahin.maharashtra.gov.in/yojna (checked 2026-12-26)
 ## Languages
 - **Offline mode:** understands Hindi, Hinglish and English, replies in Hinglish.
 - **LLM mode:** told to reply in any Indian language the user writes in. The number check reads Indian digits too (₹६,००० = ₹6,000). Wording still needs review by native speakers.
-- **Weekly report:** GitHub Actions runs the agent in 11 languages every Monday with a small open model (Gemma 4 E2B through Ollama, no API key) and saves the scores and full replies in `reports/languages.md`.
+- **Weekly report:** GitHub Actions runs the agent in 11 languages every Monday with a small open model (Gemma 4 E4B through Ollama, no API key) and saves the scores and full replies in `reports/languages.md`.
 
 ## Coverage
 **Central (14):** PM-KISAN, PMJJBY, PMSBY, Atal Pension, Sukanya Samriddhi, Ayushman Vay Vandana (70+), old age, widow and disability pensions (NSAP), Ujjwala, PM-SYM, PM Vishwakarma, PMMVY, PM SVANidhi

@@ -33,6 +33,10 @@ def grounded(answer, evidence):
     body = re.sub(r"https?://\S+", "", answer)
     return all(u in evidence for u in urls) and numbers(body) <= numbers(evidence)
 
+def raw_tool_text(answer):
+    """Some small models write a tool call as plain text. That must never reach the user."""
+    return not answer.strip() or bool(re.search(r"<\|?tool|<\|\"|(?:search_schemes|check_eligibility)\s*[({]", answer))
+
 class LLMAgent:
     def __init__(self, client=None, model=None, max_steps=5, options=None):
         if client is None:
@@ -55,6 +59,9 @@ class LLMAgent:
             msg = self.client.chat.completions.create(model=self.model, messages=self.messages, tools=TOOLS, **self.options).choices[0].message
             if not msg.tool_calls:
                 answer = msg.content or ""
+                if raw_tool_text(answer):
+                    self.messages.append({"role": "user", "content": "Use the tool-calling interface, or write the final reply. Do not write tool syntax as text."})
+                    continue
                 ok = answer.strip() == FALLBACK or grounded(answer, self.evidence)
                 if not ok: answer = FALLBACK
                 self.messages.append({"role": "assistant", "content": answer})
