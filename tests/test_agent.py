@@ -53,3 +53,19 @@ def test_llm_loop_passes_grounded_answer_and_survives_bad_tool_call():
     c = fake_client(call("nope", {}), call("search_schemes", {"query": "pm kisan"}), NS(content="Saal mein ₹6,000 milte hain", tool_calls=None))
     out = LLMAgent(c, "fake").ask("pm kisan mein kitna milta hai")
     assert out["grounded"] and "6,000" in out["answer"]
+
+def test_money_and_state_parsing():
+    assert parse("2.5 lakh", "family_income")["family_income"] == 250000
+    assert parse("12 hazaar", "monthly_income")["monthly_income"] == 12000
+    assert parse("UP", "state")["state"] == parse("main UP se hoon")["state"] == "Uttar Pradesh"
+    assert "state" not in parse("sign up kaise karein")
+
+@pytest.mark.parametrize("income,want", [(250000, "eligible"), (250001, "not_eligible")])
+def test_state_scheme_income_limit(income, want):
+    p = dict(state="Maharashtra", woman=True, age=30, bank_account=True)
+    assert check("mh-ladki-bahin", {**p, "family_income": income})["status"] == want
+    assert check("mh-ladki-bahin", {**p, "state": "Goa", "family_income": income})["status"] == "not_eligible"
+
+def test_uncovered_state_is_admitted():
+    a = Agent(); a.ask("meri umar 72 hai, main Bihar mein rehta hoon")
+    assert "Bihar ki apni yojanayein abhi mere paas nahi" in a.ask("mere liye kaunsi yojana hai")["answer"]

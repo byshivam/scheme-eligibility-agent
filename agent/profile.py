@@ -4,7 +4,22 @@ NEG = r"(?:nahi|nahin|nhi|no|not|नहीं|na)"
 END = r"(?=\s|$|[.,])"  # \b is unreliable after Hindi vowel signs
 YES = r"^\s*(?:haan|han|ha|haa|yes|y|ji|हाँ|हां|जी)" + END
 NO = r"^\s*(?:nahi|nahin|nhi|no|n|na|नहीं)" + END
-NUMERIC = {"age", "daughter_age", "disability_percent"}
+NUMERIC = {"age", "daughter_age", "disability_percent", "children"}
+MONEY = {"monthly_income", "family_income"}
+STATES = {"Maharashtra": "maharashtra|महाराष्ट्र", "Madhya Pradesh": r"madhya pradesh|मध्य प्रदेश|मध्यप्रदेश", "Odisha": "odisha|orissa|ओडिशा",
+ "Uttar Pradesh": r"uttar pradesh|उत्तर प्रदेश", "Bihar": "bihar|बिहार", "Rajasthan": "rajasthan|राजस्थान", "Gujarat": "gujarat|गुजरात",
+ "Karnataka": "karnataka|कर्नाटक", "Tamil Nadu": "tamil ?nadu", "Kerala": "kerala", "West Bengal": "west bengal|bengal", "Jharkhand": "jharkhand|झारखंड",
+ "Chhattisgarh": "chhattisgarh|chattisgarh|छत्तीसगढ़", "Punjab": "punjab|पंजाब", "Haryana": "haryana|हरियाणा", "Delhi": "delhi|दिल्ली", "Telangana": "telangana",
+ "Andhra Pradesh": "andhra", "Assam": "assam|असम", "Uttarakhand": "uttarakhand|उत्तराखंड", "Himachal Pradesh": "himachal", "Goa": r"\bgoa\b",
+ "Jammu and Kashmir": "jammu|kashmir", "Tripura": "tripura", "Meghalaya": "meghalaya", "Manipur": "manipur", "Mizoram": "mizoram", "Nagaland": "nagaland",
+ "Sikkim": "sikkim", "Arunachal Pradesh": "arunachal"}
+
+def money(text):
+    """'2.5 lakh' -> 250000, '15 hazaar' -> 15000, '1,20,000' -> 120000"""
+    m = re.search(r"(\d[\d,]*(?:\.\d+)?)\s*(lakh|lac|लाख|hazaar|hazar|hajar|thousand|हजार|k\b)?", text)
+    if not m: return None
+    unit = 1 if not m[2] else 100000 if m[2] in ("lakh", "lac", "लाख") else 1000
+    return round(float(m[1].replace(",", "")) * unit)
 
 FLAGS = {
  "bank_account": r"(?:bank|post office)\s*(?:ka\s*)?(?:account|khata)|बैंक खाता",
@@ -20,6 +35,14 @@ FLAGS = {
 
 def parse(text, pending=None):
     t, out = text.lower(), {}
+    for state, pat in STATES.items():
+        if re.search(pat, t): out["state"] = state; break
+    # "up" is also an English word, so the short forms count only in capitals or as an answer to the state question.
+    if "state" not in out and (m := re.search(r"\b(UP|MP)\b", text.upper() if pending == "state" else text)):
+        out["state"] = {"UP": "Uttar Pradesh", "MP": "Madhya Pradesh"}[m[1]]
+    if pending in MONEY:
+        if (amount := money(t)) is not None: return {**out, pending: amount}
+    elif pending == "children" and (m := re.search(r"\d+", t)): return {**out, "children": int(m[0])}
     if pending in NUMERIC:
         if m := re.search(r"\d{1,3}", t): out[pending] = int(m[0])
     elif pending and re.search(YES, t): out[pending] = True

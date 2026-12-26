@@ -6,11 +6,11 @@ from .retriever import BY_ID, SCHEMES, Retriever
 
 FALLBACK = ("Iska pakka jawab mere documents mein nahi hai, isliye main andaza nahi lagaunga. "
             "Kripya https://www.myscheme.gov.in par dekhein ya apne nazdeeki CSC kendra se poochein.")
-ELIG = r"eligible|patra|paatra|mil(?:e|ega|egi|sakt)|le sakt|apply|kar sakt|khol sakt|योग्य|पात्र|मिलेग|मिल सक|(?:umar|age|उम्र)\D{0,12}\d|\d+\s*(?:saal|साल)"
+ELIG = r"eligible|patra|paatra|mil(?:e|ega|egi|\s*sakt)|le sakt|apply|kar sakt|khol sakt|योग्य|पात्र|मिलेग|मिल सक|(?:umar|age|उम्र)\D{0,12}\d|\d+\s*(?:saal|साल)"
 ALL = r"(?:kaun\s*si|kaunsi|konsi|which|कौन सी|कौनसी).*(?:yojana|yojna|scheme|योजना)"
 
 # Topics that share words with our schemes but are not covered. Better to say "I don't know" than answer about the wrong scheme.
-OUT_OF_SCOPE = r"crop|fasal|फसल|car insurance|bike insurance|home loan|awas|loan|epf|pan card|ration card|scholarship"
+OUT_OF_SCOPE = r"crop|fasal|फसल|car insurance|bike insurance|home loan|awas|mudra|personal loan|education loan|epf ka|pan card|ration card|scholarship"
 
 class Agent:
     def __init__(self):
@@ -62,6 +62,9 @@ class Agent:
         maybe = [BY_ID[r["scheme_id"]]["name"] for r in res if r["status"] == "need_info"]
         text = "\n".join(f"- {s['name']}: {s['benefit_hi']}. {s['source']}" for s in yes) or "- Abhi kisi yojana ki sabhi shartein confirm nahi hui"
         if maybe: text += "\n\nAur jaankari chahiye: " + ", ".join(maybe)
+        state = self.profile.get("state")
+        if state and not any(s["state"] == state for s in SCHEMES):
+            text += f"\n\n{state} ki apni yojanayein abhi mere paas nahi hain. https://www.myscheme.gov.in par dekhein."
         out = self._reply("Aapki jaankari ke hisaab se:\n" + text, "list")
         out.update(sources=[s["source"] for s in yes], matches=[s["id"] for s in yes])
         return out

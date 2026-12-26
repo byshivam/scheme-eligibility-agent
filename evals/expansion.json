@@ -1,0 +1,191 @@
+{
+ "retrieval": [
+  [
+   "mazdoor ko pension kaise milegi",
+   "pm-sym"
+  ],
+  [
+   "badhai ke liye toolkit yojana",
+   "pm-vishwakarma"
+  ],
+  [
+   "garbhvati mahila ko paisa",
+   "pmmvy"
+  ],
+  [
+   "thela lagane wale ko loan",
+   "pm-svanidhi"
+  ],
+  [
+   "ladki bahin yojana kya hai",
+   "mh-ladki-bahin"
+  ],
+  [
+   "लाड़ली बहना में कितना मिलता है",
+   "mp-ladli-behna"
+  ],
+  [
+   "subhadra yojana Odisha",
+   "od-subhadra"
+  ],
+  [
+   "kanya sumangala kya hai",
+   "up-kanya-sumangala"
+  ],
+  [
+   "pregnancy mein sarkari madad",
+   "pmmvy"
+  ],
+  [
+   "sabzi bechne wale ke liye loan",
+   "pm-svanidhi"
+  ]
+ ],
+ "fallback": [
+  "mudra loan ka byaj",
+  "education loan chahiye",
+  "Bihar ki cycle yojana",
+  "Karnataka gruha lakshmi mein kitna milta hai",
+  "lakhpati didi yojana"
+ ],
+ "conversations": [
+  [
+   [
+    "ladki bahin ke liye eligible hoon kya",
+    "Maharashtra",
+    "haan",
+    "30",
+    "2 lakh",
+    "haan"
+   ],
+   "mh-ladki-bahin",
+   "eligible"
+  ],
+  [
+   [
+    "ladki bahin ke liye eligible hoon kya",
+    "Maharashtra",
+    "haan",
+    "30",
+    "3 lakh"
+   ],
+   "mh-ladki-bahin",
+   "not_eligible"
+  ],
+  [
+   [
+    "ladki bahin milega kya, main Gujarat mein rehti hoon"
+   ],
+   "mh-ladki-bahin",
+   "not_eligible"
+  ],
+  [
+   [
+    "ladli behna milega?",
+    "MP",
+    "haan",
+    "haan",
+    "60"
+   ],
+   "mp-ladli-behna",
+   "not_eligible"
+  ],
+  [
+   [
+    "ladli behna milega?",
+    "madhya pradesh",
+    "haan",
+    "haan",
+    "45",
+    "1,20,000",
+    "nahi"
+   ],
+   "mp-ladli-behna",
+   "eligible"
+  ],
+  [
+   [
+    "subhadra milega kya",
+    "Odisha",
+    "haan",
+    "21",
+    "nahi"
+   ],
+   "od-subhadra",
+   "eligible"
+  ],
+  [
+   [
+    "kanya sumangala ke liye apply karna hai",
+    "UP",
+    "haan",
+    "2.5 lakh",
+    "3"
+   ],
+   "up-kanya-sumangala",
+   "not_eligible"
+  ],
+  [
+   [
+    "kanya sumangala ke liye apply karna hai",
+    "UP",
+    "haan",
+    "2.5 lakh",
+    "2"
+   ],
+   "up-kanya-sumangala",
+   "eligible"
+  ],
+  [
+   [
+    "shram yogi maandhan milega?",
+    "35",
+    "haan",
+    "12 hazaar",
+    "nahi",
+    "nahi"
+   ],
+   "pm-sym",
+   "eligible"
+  ],
+  [
+   [
+    "shram yogi maandhan milega?",
+    "35",
+    "haan",
+    "18000"
+   ],
+   "pm-sym",
+   "not_eligible"
+  ],
+  [
+   [
+    "vishwakarma ke liye apply karna hai",
+    "haan",
+    "40",
+    "nahi"
+   ],
+   "pm-vishwakarma",
+   "eligible"
+  ],
+  [
+   [
+    "matru vandana milega kya",
+    "haan",
+    "haan",
+    "24"
+   ],
+   "pmmvy",
+   "eligible"
+  ],
+  [
+   [
+    "svanidhi loan mil sakta hai?",
+    "haan",
+    "haan"
+   ],
+   "pm-svanidhi",
+   "eligible"
+  ]
+ ]
+}

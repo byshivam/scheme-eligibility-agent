@@ -19,7 +19,7 @@ def run(path):
     return res
 if __name__ == "__main__":
     ok = True
-    for path in sys.argv[1:] or ["cases.json", "holdout.json"]:
+    for path in sys.argv[1:] or ["cases.json", "holdout.json", "expansion.json"]:
         print(path)
         for name, rows in run(path).items():
             good = sum(e == g for _, e, g in rows); ok &= good / len(rows) >= GATES[name]

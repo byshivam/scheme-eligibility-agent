@@ -16,8 +16,21 @@ QUESTIONS = {
  "woman": "Kya aavedak mahila hain? (haan/nahi)",
  "poor_household": "Kya aapka parivar garib shreni mein aata hai? (haan/nahi)",
  "has_lpg": "Kya ghar mein kisi ke naam LPG connection hai? (haan/nahi)",
+ "state": "Aap kis rajya mein rehte hain?",
+ "unorganised_worker": "Kya aap asangathit kshetra mein kaam karte hain, jaise mazdoori, rehdi ya gharelu kaam? (haan/nahi)",
+ "monthly_income": "Aapki mahine ki kamai kitni hai? (rupaye mein)",
+ "epfo_esic_nps": "Kya aap EPFO, ESIC ya NPS ke member hain? (haan/nahi)",
+ "traditional_artisan": "Kya aap badhai, lohar, kumhar, darzi jaisa paramparik kaam khud karte hain? (haan/nahi)",
+ "pregnant_or_new_mother": "Kya aavedak garbhvati hain ya haal hi mein maa bani hain? (haan/nahi)",
+ "first_child_or_second_girl": "Kya yeh pehla bachcha hai, ya doosra bachcha beti hai? (haan/nahi)",
+ "street_vendor": "Kya aap rehdi, patri ya pheri lagate hain? (haan/nahi)",
+ "urban_area": "Kya aap shahar ya uske aas-paas kaam karte hain? (haan/nahi)",
+ "family_income": "Parivar ki saalana aay kitni hai? (rupaye mein, jaise 2 lakh)",
+ "ever_married": "Kya aavedak vivahit, vidhwa ya talakshuda hain? (haan/nahi)",
+ "has_daughter": "Kya parivar mein beti hai? (haan/nahi)",
+ "children": "Parivar mein kitne bachche hain?",
 }
-OPS = {"is": lambda x, v: x is v, "min": lambda x, v: x >= v, "between": lambda x, v: v[0] <= x <= v[1]}
+OPS = {"is": lambda x, v: x is v, "min": lambda x, v: x >= v, "max": lambda x, v: x <= v, "eq": lambda x, v: x == v, "between": lambda x, v: v[0] <= x <= v[1]}
 
 def check(scheme_id, profile):
     """Return status: eligible | not_eligible | need_info, with reasons or missing fields."""
