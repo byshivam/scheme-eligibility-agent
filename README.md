@@ -56,5 +56,3 @@ Failures that changed the design:
 - The LLM loop is tested with a fake client. It has not been scored with a live model yet.
 - The number check catches invented figures, not every wrong sentence.
 - Not tested with real users. Scheme facts were checked on 2026-12-26 and can change. The department makes the final decision.
-
-Built with AI assistance (Claude).
