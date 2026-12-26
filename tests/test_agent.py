@@ -69,3 +69,7 @@ def test_state_scheme_income_limit(income, want):
 def test_uncovered_state_is_admitted():
     a = Agent(); a.ask("meri umar 72 hai, main Bihar mein rehta hoon")
     assert "Bihar ki apni yojanayein abhi mere paas nahi" in a.ask("mere liye kaunsi yojana hai")["answer"]
+
+@pytest.mark.parametrize("answer", ["वर्षाला ₹६,०००", "বছরে ₹৬,০০০", "ஆண்டுக்கு ₹௬,௦௦௦", "ਸਾਲ ਵਿੱਚ ₹੬,੦੦੦"])
+def test_grounding_reads_indian_digits(answer):
+    assert grounded(answer, "₹6,000") and not grounded(answer, "₹8,000")

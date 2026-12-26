@@ -1,5 +1,7 @@
 # Scheme Eligibility Agent
 
+![tests and evals](https://github.com/byshivam/scheme-eligibility-agent/actions/workflows/ci.yml/badge.svg)
+
 A small agent that helps people in India check whether they may qualify for a government scheme. It understands Hindi, Hinglish and English, asks for missing facts one at a time, and replies in Hinglish with an official source (LLM mode replies in the user's language).
 
 ## Why
@@ -25,6 +27,31 @@ pip install -r requirements.txt
 export OPENAI_API_KEY=... OPENAI_MODEL=...
 python cli.py --llm
 ```
+
+## Sample chat (offline mode, real output)
+```
+You: ladki bahin ke liye eligible hoon kya
+Agent: Aap kis rajya mein rehte hain?
+You: Maharashtra
+Agent: Kya aavedak mahila hain? (haan/nahi)
+You: haan
+Agent: Aapki umar kitni hai?
+You: 30
+Agent: Parivar ki saalana aay kitni hai? (rupaye mein, jaise 2 lakh)
+You: 2 lakh
+Agent: Kya aapka bank ya post office account hai? (haan/nahi)
+You: haan
+Agent: Aap Mukhyamantri Majhi Ladki Bahin (Maharashtra) ki mukhya shartein poori karte hain.
+Fayda: Maharashtra ki patra mahilaon ko ₹1,500 mahina.
+Avivahit mahila parivar se ek hi ho sakti hai. Naye aavedan khule hain ya nahi, portal par dekhein.
+Antim faisla vibhag karega.
+
+Source: https://ladakibahin.maharashtra.gov.in/yojna (checked 2026-12-26)
+```
+
+## Languages
+- **Offline mode:** understands Hindi, Hinglish and English, replies in Hinglish.
+- **LLM mode:** told to reply in any Indian language the user writes in. The number check reads Indian digits too (₹६,००० = ₹6,000). Quality per language has not been measured yet; it needs a live model and review by native speakers.
 
 ## Coverage
 **Central (14):** PM-KISAN, PMJJBY, PMSBY, Atal Pension, Sukanya Samriddhi, Ayushman Vay Vandana (70+), old age, widow and disability pensions (NSAP), Ujjwala, PM-SYM, PM Vishwakarma, PMMVY, PM SVANidhi
