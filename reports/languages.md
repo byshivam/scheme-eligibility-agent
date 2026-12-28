@@ -1,6 +1,6 @@
 # Language report
 
-Model: `gemma4:e4b` | Run: 2026-12-26 03:50 UTC | **All three checks passed: 18/22**
+Model: `gemma4:e4b` | Run: 2026-12-28 12:05 UTC | **All three checks passed: 18/22**
 
 - **Decision:** the model picked the right scheme and passed the right facts, so the coded rules gave the expected result
 - **Grounded:** no number or link outside the tool results. If not, the reply was replaced by the fallback
@@ -10,28 +10,28 @@ These checks do not judge how natural or accurate the wording is. The questions 
 
 | Language | Case | Decision | Grounded | Language | Seconds |
 |---|---|---|---|---|---|
-| Hindi | apy_yes | yes | yes | yes | 103 |
-| Hindi | pmjjby_no | yes | yes | NO | 105 |
-| Marathi | apy_yes | yes | yes | yes | 97 |
-| Marathi | pmjjby_no | yes | yes | yes | 106 |
-| Bengali | apy_yes | yes | yes | yes | 88 |
-| Bengali | pmjjby_no | yes | yes | yes | 101 |
-| Tamil | apy_yes | yes | yes | yes | 84 |
-| Tamil | pmjjby_no | yes | yes | yes | 104 |
-| Telugu | apy_yes | yes | yes | yes | 87 |
-| Telugu | pmjjby_no | yes | yes | yes | 98 |
-| Gujarati | apy_yes | yes | yes | yes | 85 |
-| Gujarati | pmjjby_no | yes | yes | yes | 90 |
-| Kannada | apy_yes | yes | yes | yes | 86 |
-| Kannada | pmjjby_no | yes | yes | yes | 107 |
-| Malayalam | apy_yes | yes | yes | yes | 81 |
-| Malayalam | pmjjby_no | yes | yes | yes | 113 |
-| Punjabi | apy_yes | yes | yes | NO | 96 |
-| Punjabi | pmjjby_no | yes | yes | yes | 112 |
-| Odia | apy_yes | yes | yes | yes | 98 |
-| Odia | pmjjby_no | yes | yes | yes | 116 |
-| Urdu | apy_yes | yes | yes | NO | 83 |
-| Urdu | pmjjby_no | yes | yes | NO | 89 |
+| Hindi | apy_yes | yes | yes | yes | 98 |
+| Hindi | pmjjby_no | yes | yes | NO | 102 |
+| Marathi | apy_yes | yes | yes | yes | 95 |
+| Marathi | pmjjby_no | yes | yes | yes | 103 |
+| Bengali | apy_yes | yes | yes | yes | 86 |
+| Bengali | pmjjby_no | yes | yes | yes | 99 |
+| Tamil | apy_yes | yes | yes | yes | 83 |
+| Tamil | pmjjby_no | yes | yes | yes | 101 |
+| Telugu | apy_yes | yes | yes | yes | 85 |
+| Telugu | pmjjby_no | yes | yes | yes | 96 |
+| Gujarati | apy_yes | yes | yes | yes | 83 |
+| Gujarati | pmjjby_no | yes | yes | yes | 88 |
+| Kannada | apy_yes | yes | yes | yes | 84 |
+| Kannada | pmjjby_no | yes | yes | yes | 106 |
+| Malayalam | apy_yes | yes | yes | yes | 80 |
+| Malayalam | pmjjby_no | yes | yes | yes | 111 |
+| Punjabi | apy_yes | yes | yes | NO | 95 |
+| Punjabi | pmjjby_no | yes | yes | yes | 110 |
+| Odia | apy_yes | yes | yes | yes | 96 |
+| Odia | pmjjby_no | yes | yes | yes | 114 |
+| Urdu | apy_yes | yes | yes | NO | 81 |
+| Urdu | pmjjby_no | yes | yes | NO | 87 |
 
 ## Replies
 
